@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="17.6671" height="18.8" viewBox="0 0 17.6671 18.8" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group">
+<path id="handle" d="M5.16 4.24167L5.3529 3.025C5.53742 1.75833 6.46 1 7.71806 1H9.94065C11.1987 1 12.1213 1.75833 12.3058 3.025L12.4987 4.24167" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#E02E2A"/>
+<path id="body" d="M1.96452 4.24167L3.02129 15.1833C3.18903 16.975 4.29613 17.8 6.04903 17.8H11.4587C13.22 17.8 14.4194 16.975 14.5955 15.1833L15.6523 4.24167" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#E02E2A"/>
+<path id="lid" d="M1 4.24167H16.6671" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#E02E2A"/>
+<path id="left-slot" d="M6.86258 8.43333V12.7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#E02E2A"/>
+<path id="right-slot" d="M10.7542 8.43333V12.7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#E02E2A"/>
+</g>
+</svg>

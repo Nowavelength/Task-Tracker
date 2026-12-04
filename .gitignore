@@ -1,0 +1,6 @@
+/build/
+/build-*/
+/dist/
+/task-tracker
+/task-tracker-preview.png
+CMakeUserPresets.json

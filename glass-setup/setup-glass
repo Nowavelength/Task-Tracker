@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+source_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+plugin_dir="${XDG_DATA_HOME:-$HOME/.local/share}/task-tracker/qt-plugins"
+plugin="$plugin_dir/kwin/effects/plugins/tasktrackerglass.so"
+dropin="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user/plasma-kwin_wayland.service.d/90-task-tracker-glass.conf"
+
+if [[ "${1:-}" == "--remove" ]]; then
+    kwriteconfig6 --file kwinrc --group Plugins --key tasktrackerglassEnabled --delete
+    rm -f -- "$dropin" "$plugin"
+    systemctl --user daemon-reload
+    printf '%s\n' 'Task Tracker Glass was removed for the next Plasma login.'
+    exit
+fi
+
+if [[ $# -ne 0 ]] || [[ "$(kwin_wayland --version)" != "kwin 6.7.5" ]]; then
+    printf '%s\n' 'This bundled effect requires KWin 6.7.5.' >&2
+    exit 1
+fi
+if [[ ! -r "$source_dir/tasktrackerglass.so" ]]; then
+    printf '%s\n' 'Extract both files from the glass bundle before running setup.' >&2
+    exit 1
+fi
+systemctl --user cat plasma-kwin_wayland.service >/dev/null
+
+current_path="$(systemctl --user show-environment | sed -n 's/^QT_PLUGIN_PATH=//p')"
+case "$current_path" in
+    "$plugin_dir"|"$plugin_dir:"*) search_path="$current_path" ;;
+    *) search_path="$plugin_dir${current_path:+:$current_path}" ;;
+esac
+if [[ "$search_path" == *$'\n'* || "$search_path" == *$'\r'* ]]; then
+    printf '%s\n' 'The current Qt plugin path contains an unsupported line break.' >&2
+    exit 1
+fi
+escaped="${search_path//\\/\\\\}"
+escaped="${escaped//\"/\\\"}"
+escaped="${escaped//%/%%}"
+
+install -Dm755 -- "$source_dir/tasktrackerglass.so" "$plugin"
+install -d -- "$(dirname -- "$dropin")"
+printf '%s\n' '[Service]' "Environment=\"QT_PLUGIN_PATH=$escaped\"" > "$dropin"
+kwriteconfig6 --file kwinrc --group Plugins --key tasktrackerglassEnabled true
+systemctl --user daemon-reload
+printf '%s\n' 'Task Tracker Glass will load the next time you sign in to Plasma.'

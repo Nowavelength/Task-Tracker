@@ -1,0 +1,10 @@
+{
+    "KPlugin": {
+        "Name": "Task Tracker Glass",
+        "Description": "Live frost and refraction for the Task Tracker overlay",
+        "Category": "Appearance",
+        "EnabledByDefault": false,
+        "License": "GPL-2.0-or-later",
+        "Version": "1.0"
+    }
+}
